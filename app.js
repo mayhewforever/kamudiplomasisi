@@ -1,5 +1,7 @@
 (function () {
   "use strict";
+  // Opening the default disclosure can emit a toggle before the page finishes loading.
+  var linkedWeek = new URLSearchParams(location.search).get("week");
 
   var app = window.CourseApp;
   var overviewI18n = window.SITE_UI_I18N_PROPOSAL || { tr: {}, en: {} };
@@ -596,7 +598,7 @@
         if (card.open) {
           document.querySelectorAll(".week-card[open]").forEach(function(other) { if(other !== card) other.open = false; });
           var week = Number(card.dataset.week);
-          app.setView(week, app.state.activeTabs[String(week)] || "lesson");
+          if (week !== app.state.openWeek) app.setView(week, app.state.activeTabs[String(week)] || "lesson");
         }
       });
     });
@@ -1031,7 +1033,7 @@
     scrollToWeek(app.state.openWeek);
   });
   document.addEventListener("DOMContentLoaded", function () {
-    if (new URLSearchParams(location.search).has("week") && !location.hash) scrollToWeek(app.state.openWeek);
+    if (/^(?:[1-9]|1[0-4])$/.test(linkedWeek || "") && !location.hash) scrollToWeek(app.state.openWeek);
   }, { once: true });
   bindStaticEvents();
   app.subscribe(renderAll);

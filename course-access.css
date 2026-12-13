@@ -1,0 +1,176 @@
+/* Hitit identity, course overview and weekly navigation */
+:root {
+  --paper:#f5f6f8; --ink:#142b49; --muted:#465a70; --line:#d8e0e9;
+  --hitit-burgundy:#9a1a2f; --hitit-burgundy-dark:#7f0018; --hitit-gold:#ac9058;
+  --font-display:Georgia, 'Times New Roman', serif;
+}
+@media screen {
+  html { scroll-padding-top:5.75rem; }
+  body { background:#fff; color:var(--ink); }
+  body::before,.course-intro::before,.course-snapshot::after { display:none; }
+  button,input,select,summary { font:inherit; }
+  button,select,a { touch-action:manipulation; }
+  :is(.site-header,.course-snapshot,#main) :is(a,button,input,select,summary):focus-visible {
+    outline:3px solid #126782!important; outline-offset:3px;
+  }
+  .site-header { position:sticky; top:0; border-top:4px solid var(--hitit-burgundy); box-shadow:0 2px 6px #142b4909; }
+  .header-inner { gap:1.1rem; }
+  .brand { min-width:0; gap:.75rem; }
+  .brand > span:last-child { overflow:visible; }
+  .brand strong { max-width:174px; white-space:normal; overflow:visible; font-size:.9rem; }
+  .brand-mark { background:var(--hitit-burgundy); color:#fff; }
+  .brand .brand-university { display:none!important; }
+  .hitit-logo { display:block; flex:none; width:160px; max-width:100%; height:57px; object-fit:cover; object-position:center; background:white; }
+  .main-nav { background:white; gap:1rem; }
+  .main-nav a { display:flex; align-items:center; min-height:44px; font-size:.9rem; letter-spacing:0; color:var(--ink); }
+  .main-nav a:hover,.main-nav a:focus-visible { color:var(--hitit-burgundy); }
+  .language-switcher button { font-size:.875rem; }
+  .language-switcher button[aria-pressed=true], .filter.active, .filter:hover, .filter:focus-visible {
+    background:var(--hitit-burgundy); border-color:var(--hitit-burgundy); color:#fff;
+  }
+  .course-intro {
+    grid-template-columns:minmax(0,1.22fr) minmax(0,1fr); align-items:center;
+    gap:clamp(2rem,5vw,4.5rem); padding:clamp(2rem,4vw,3.5rem) 0 2rem; border:0;
+  }
+  .intro-copy { min-width:0; }
+  .course-intro .eyebrow { color:var(--hitit-burgundy); font-size:.875rem; letter-spacing:.09em; margin-bottom:.7rem; }
+  .course-intro h1 {
+    color:var(--ink); font:500 clamp(2.4rem,4.7vw,4.15rem)/1.04 var(--font-display);
+    letter-spacing:-.04em; text-wrap:balance; overflow-wrap:anywhere;
+  }
+  .course-instructor { font-size:1rem; color:#394f68; font-weight:600; margin:1rem 0; }
+  .course-intro .lead { margin:.95rem 0; color:#364b62; line-height:1.65; font-size:1.09rem; }
+  .course-meta { gap:.5rem 0; margin:1.15rem 0; }
+  .course-meta span { font-size:.9rem; font-weight:500; background:none; color:var(--muted); line-height:1.3; border:0; margin:0; padding:0 .72rem; }
+  .course-meta span:first-child { padding-left:0; }
+  .course-meta span + span { border-left:1px solid #b5c0cc; border-radius:0; }
+  .intro-actions { gap:.6rem; margin-top:1.4rem; }
+  .intro-actions .button { padding:.68rem 1rem; line-height:1.35; font-size:.94rem; border-radius:4px; text-align:center; }
+  .intro-actions .button.primary { background:var(--ink); border-color:var(--ink); }
+  .intro-actions .button.secondary { border-color:#aebdcc; color:var(--ink); }
+  .intro-actions .button:hover { background:#edf2f7; color:var(--ink); }
+  .intro-copy .course-snapshot {
+    padding:0; margin:.65rem 0 0; background:none; border:0; border-radius:0; overflow:visible;
+    display:flex; align-items:flex-start; flex-wrap:wrap; gap:0 1.4rem;
+  }
+  .course-snapshot details { border:0; padding:0; font-size:1rem; }
+  .course-snapshot details[open] { flex-basis:100%; }
+  .course-snapshot summary { color:var(--muted); font-size:.9rem; font-weight:600; line-height:1.45; padding:.7rem 0; cursor:pointer; }
+  .course-snapshot p,.course-snapshot ol { margin:.5rem 0; font-size:1rem; }
+  .course-snapshot .text-button,.course-snapshot .snapshot-label { font-size:.875rem; color:var(--hitit-burgundy-dark); }
+  .course-snapshot progress { accent-color:var(--hitit-burgundy); }
+
+  /* A detail of the same 1778 treaty print credited in the resources section. */
+  .course-access {
+    --pad:1.35rem; min-width:0; padding:0 var(--pad) 1rem; background:#f4f6f9;
+    border:1px solid var(--line); border-radius:5px;
+  }
+  .course-access::before {
+    content:""; display:block; height:clamp(6.25rem,9vw,8rem);
+    margin:0 calc(-1 * var(--pad)) .95rem; border-radius:5px 5px 0 0; border-bottom:3px solid var(--hitit-gold);
+    background:linear-gradient(#142b4911,#142b4922),url("assets/treaty-signing.jpg") center 49% / 126% auto no-repeat;
+  }
+  .access-heading label { display:block; margin-bottom:.5rem; color:var(--ink); font:600 1.45rem/1.24 var(--font-display); }
+  /* The wrapped display text follows the native select so long titles remain legible. */
+  .access-select { position:relative; border:1px solid #8e9eb0; background:white; border-radius:4px; }
+  .access-select::after {
+    content:""; position:absolute; top:calc(50% - .45rem); right:1.1rem; width:.55rem; height:.55rem;
+    border:solid var(--ink); border-width:0 2px 2px 0; transform:rotate(45deg); pointer-events:none;
+  }
+  #accessTitle { display:block; padding:.7rem 2.5rem .7rem .8rem; line-height:1.45; min-height:48px; font-size:1rem; overflow-wrap:anywhere; }
+  #accessWeek { position:absolute; inset:0; width:100%; height:100%; min-width:0; opacity:0; cursor:pointer; font-size:1rem; }
+  .access-select:focus-within { outline:3px solid #126782; outline-offset:3px; }
+  .access-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem .65rem; margin-top:.85rem; }
+  .access-links :is(button,a) {
+    display:flex; align-items:center; justify-content:center; min-height:44px; min-width:0; padding:.45rem .35rem;
+    background:white; color:var(--ink); border:1px solid #bcc8d3; border-radius:4px; text-decoration:none;
+    font-size:.9rem; text-align:center; line-height:1.35; font-weight:600; cursor:pointer; overflow-wrap:anywhere;
+  }
+  .access-links [data-access=lesson] { grid-column:1 / -1; background:var(--hitit-burgundy); border-color:var(--hitit-burgundy); color:white; font-size:1rem; }
+  .access-links :is(a,button):hover { background:#e4ebf1; border-color:#8e9eb0; color:var(--ink); }
+  .access-links [data-access=lesson]:hover { background:var(--hitit-burgundy-dark); color:white; }
+  .access-account { margin:.75rem 0 0; font-size:.9rem; color:var(--muted); line-height:1.5; }
+
+  .course-map-section { margin:0 auto; padding:1rem 0; border:solid var(--line); border-width:1px 0; border-radius:0; }
+  .course-map-copy h2 { margin:0; font:500 1.32rem/1.28 var(--font-display); color:var(--ink); }
+  .course-map-copy p:last-child { display:none; }
+  .course-map { min-width:0; }
+  .course-map .course-map-item { min-width:0; min-height:44px; border:1px solid var(--line); background:white; border-radius:4px; }
+  .course-map-item > span { font-size:1rem; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .course-map-item.is-complete { background:#edf7f3; border-color:#86b1a3; }
+  .course-map-item[aria-current=step], .course-map-item:hover { background:#faf0f2; border-color:var(--hitit-burgundy); }
+  .course-map-item[aria-current=step] > span { color:var(--hitit-burgundy-dark); text-decoration:underline; text-underline-offset:.28rem; }
+  .course-map-item.is-complete > span::after { font-size:.8rem; }
+  .weekly-section { padding-top:2rem; }
+  .section-heading h2 { font:500 clamp(1.9rem,3vw,2.6rem)/1.18 var(--font-display); letter-spacing:-.035em; }
+  .section-heading p,.teaching-note,.weekly-steps p,.week-summary,.assignment-deadline,.external-media-card p,.graduate-frame-grid p,.graduate-frame-task p { font-size:1rem; }
+  .week-tools label,.filter,.study-tabs button,.week-pagination :is(button,a),.optional-tools-note,.week-meta,.study-kicker,.account-note { font-size:.9rem; }
+  .week-tools input { font-size:1rem; }
+  .filter,.weekly-note-actions a { min-height:44px; }
+  .clear-course-filters {
+    min-height:44px; padding:.35rem 0; border:0; background:none; color:var(--hitit-burgundy-dark);
+    font-size:.9rem; cursor:pointer; text-decoration:underline; text-underline-offset:.25rem;
+  }
+  .week-card { scroll-margin-top:.5rem; border-radius:4px; }
+  .week-card > summary { min-height:94px; }
+  #main .week-card > summary:focus-visible { outline-offset:-3px; }
+  .week-card[open] { border-left-color:var(--hitit-burgundy); }
+  .week-card[open] > summary { background:#faf4f5; border-bottom:1px solid #e8d6da; }
+  .week-no { background:#f1e7ea; color:var(--hitit-burgundy-dark); font-variant-numeric:tabular-nums; border-radius:4px; width:100%; }
+  .week-card > summary .week-title { color:var(--ink); font:600 1.24rem/1.3 var(--font-display); }
+  .week-pagination { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem; padding:.65rem 1rem; border-top:1px solid var(--line); background:#f6f8fb; }
+  .week-pagination :is(button,a) { min-height:44px; display:inline-flex; align-items:center; border:0; background:none; color:#244b76; padding:.4rem; cursor:pointer; }
+  .study-tabs button[aria-selected=true] { background:var(--ink); border-color:var(--ink); }
+  .lesson-copy,.source-list,.study-guide-book,.external-media-card,.weekly-steps li,.week-card { overflow-wrap:anywhere; }
+  .teaching-note,.assignment-deadline { border-left-color:var(--hitit-gold); }
+  .assignment-deadline { background:#faf7f0; }
+  .site-footer { border-top:3px solid var(--hitit-gold); }
+}
+@media screen and (max-width:1180px) {
+  .header-inner { gap:.75rem; }
+  .brand { flex:1; }
+  .brand strong { max-width:290px; }
+  .main-nav.is-open { gap:.25rem; background:white; }
+  .course-map { grid-template-columns:repeat(7,minmax(0,1fr)); }
+}
+@media screen and (max-width:900px) {
+  .course-intro { grid-template-columns:minmax(0,1fr); padding-top:1.75rem; gap:1rem; }
+  .course-access::before { display:none; }
+  .course-access { padding-top:var(--pad); border-top:3px solid var(--hitit-burgundy); }
+  .course-meta { margin:1rem 0; }
+  .course-instructor { margin:.75rem 0; }
+  .course-intro .lead { margin:.6rem 0; font-size:1rem; }
+  .intro-actions { margin-top:.85rem; }
+  .course-map-copy { max-width:9rem; }
+}
+@media screen and (max-width:600px) {
+  .hitit-logo { width:145px; height:52px; }
+  .brand:has(.hitit-logo) > span:last-child { display:none; }
+  .brand { max-width:none; }
+  .course-intro { padding:1.25rem 0; gap:.6rem; }
+  .course-intro h1 { font-size:clamp(2rem,9vw,2.65rem); }
+  .course-meta { display:grid; grid-template-columns:auto auto; justify-content:start; gap:.4rem 1rem; }
+  .course-meta span,.course-meta span + span { border:0; padding:0; }
+  .intro-actions .button { flex:1 1 8rem; padding:.6rem; font-size:.9rem; }
+  .intro-copy .course-snapshot { gap:0 .95rem; margin-top:.25rem; }
+  .course-snapshot summary { font-size:.875rem; }
+  .course-access { --pad:.85rem; }
+  .access-links { gap:.4rem; }
+  .course-map-copy { max-width:none; }
+  .course-map-item.is-complete > span::after { display:block; line-height:1; }
+  .week-pagination { padding:.5rem; gap:.2rem; }
+  .week-pagination :is(button,a) { font-size:.875rem; padding:.2rem; }
+}
+@media screen and (max-width:360px) {
+  .header-inner { gap:.5rem; }
+  .hitit-logo { width:115px; height:41px; }
+  .course-map { grid-template-columns:repeat(5,minmax(0,1fr)); }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto!important; }
+  *,*::before,*::after { animation:none!important; transition:none!important; }
+}
+@media print {
+  .course-access,.clear-course-filters,.week-pagination { display:none!important; }
+  .week-card { content-visibility:visible!important; }
+}

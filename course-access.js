@@ -42,7 +42,11 @@
     byId('accessTitle').textContent = byId('accessWeek').selectedOptions[0].text;
     links.querySelector('.access-notes').href = base + '.html';
     links.querySelector('.access-pdf').href = base + '.pdf';
-    links.querySelector('.access-submit').href = origin + '/student?week=' + selected + '&lang=' + lang;
+    links.querySelector('.access-submit').href = origin + '/classroom?course=pd&unit=' + selected + '&lang=' + lang;
+    byId('classJoin').href = links.querySelector('.access-submit').href;
+    byId('classJoin').textContent = lang === 'tr' ? 'Derse kaydol ve ödev teslim et' : 'Enrol and submit work';
+    byId('classReview').href = origin + '/instructor?course=pd&lang=' + lang;
+    byId('classReview').textContent = lang === 'tr' ? 'Öğretim elemanı girişi' : 'Instructor access';
     // Reuse the language-specific filename from the existing downloads section.
     const deck = document.querySelectorAll('#downloadGrid .download-week-card')[selected-1]
       ?.querySelector('a.presentation-download[hreflang="'+lang+'"]');
@@ -140,6 +144,13 @@
     for (let node=target; node; node=node.parentElement) if (node.tagName === 'DETAILS') node.open = true;
   }
   document.addEventListener('DOMContentLoaded', () => {
+    const enrol = document.createElement('a');
+    enrol.id = 'classJoin';
+    enrol.className = 'button primary';
+    document.querySelector('.intro-actions').prepend(enrol);
+    const instructorLink = document.createElement('a');
+    instructorLink.id = 'classReview';
+    (document.querySelector('.site-footer .footer-links') || byId('main')).append(instructorLink);
     const section = document.createElement('section');
     section.id = 'courseAccess';
     section.className = 'course-access';

@@ -174,3 +174,10 @@
   .course-access,.clear-course-filters,.week-pagination { display:none!important; }
   .week-card { content-visibility:visible!important; }
 }
+
+.intro-copy .intro-actions{display:flex!important;align-items:center;flex-wrap:wrap;gap:.65rem!important}
+.intro-copy .intro-actions #classJoin{background:#911c31!important;border-color:#911c31!important;color:white!important;flex-basis:100%;width:100%;text-align:center;justify-content:center}
+.intro-copy .intro-actions #classJoin:hover{background:#741127!important}
+.intro-copy .intro-actions :is(#continueCourse,a[href="#haftalar"]){flex:1 1 125px;text-align:center}
+#classReview{display:inline-block;padding:.8rem 0;font-size:.95rem;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.portal-header nav{flex-wrap:wrap}
